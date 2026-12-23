@@ -1,0 +1,35 @@
+name: Build Portable Apps
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --windowed --name HelloWorld app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HelloWorld-Windows
+          path: dist/HelloWorld.exe
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyinstaller
+      - run: pyinstaller --windowed --name HelloWorld app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HelloWorld-macOS
+          path: dist/HelloWorld.app
